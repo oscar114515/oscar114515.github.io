@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV 家長控制台 · 入口與說明</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 24px 16px 60px;
+        }
+        .wrap { max-width: 880px; margin: 0 auto; }
+        .navbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+        .navbar a { display: flex; align-items: center; text-decoration: none; }
+        .navbar img { height: 44px; display: block; }
+        .navbar .home-link { color: #94a3b8; font-size: 0.9rem; text-decoration: none; border: 1px solid #334155; padding: 8px 16px; border-radius: 40px; transition: all .2s; }
+        .navbar .home-link:hover { color: #e2e8f0; border-color: #64748b; }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 100%);
+            border-radius: 20px; padding: 32px 28px; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 1.6rem; margin-bottom: 8px; color: #fff; }
+        .hero p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; }
+
+        .card {
+            background: #1e293b; border: 1px solid #334155;
+            border-radius: 16px; padding: 24px; margin-bottom: 18px;
+        }
+        .card h2 { font-size: 1.1rem; color: #f1f5f9; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+        .card h2 .num {
+            width: 28px; height: 28px; border-radius: 8px; background: #0e7490;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; color: #fff; flex-shrink: 0;
+        }
+
+        .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        @media (max-width: 640px) { .cred-grid { grid-template-columns: 1fr; } }
+        .cred {
+            background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .cred .label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 6px; letter-spacing: .05em; }
+        .cred .value { font-size: 1.05rem; font-weight: 600; color: #7dd3fc; word-break: break-all; font-family: Consolas, 'Courier New', monospace; }
+
+        .big-btn {
+            display: block; width: 100%; text-align: center;
+            background: #0ea5e9; color: #fff; text-decoration: none;
+            padding: 16px; border-radius: 14px; font-size: 1.05rem; font-weight: 600;
+            transition: background .2s;
+        }
+        .big-btn:hover { background: #0284c7; }
+        .big-btn i { margin-right: 8px; }
+
+        .net-status { margin-top: 12px; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .net-status .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
+        .net-status.ok .dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+        .net-status.bad .dot { background: #ef4444; }
+
+        ol.steps { list-style: none; counter-reset: step; }
+        ol.steps li {
+            counter-increment: step; position: relative;
+            padding: 0 0 18px 44px; font-size: 0.92rem; line-height: 1.7; color: #cbd5e1;
+        }
+        ol.steps li::before {
+            content: counter(step);
+            position: absolute; left: 0; top: 0;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: #334155; color: #7dd3fc; font-weight: 600; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        ol.steps li b { color: #f1f5f9; }
+        .kbd {
+            background: #0f172a; border: 1px solid #475569; border-radius: 6px;
+            padding: 1px 8px; font-family: Consolas, monospace; font-size: 0.85em; color: #7dd3fc;
+            white-space: nowrap;
+        }
+        .path { color: #fbbf24; font-weight: 600; }
+
+        .tip {
+            background: rgba(14, 116, 144, 0.15); border: 1px solid #155e75;
+            border-radius: 10px; padding: 12px 14px; font-size: 0.85rem;
+            color: #a5f3fc; line-height: 1.6; margin-top: 12px;
+        }
+        .tip.warn { background: rgba(120, 53, 15, 0.2); border-color: #78350f; color: #fcd34d; }
+        .tip.ok { background: rgba(20, 83, 45, 0.25); border-color: #14532d; color: #86efac; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 4px; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #334155; vertical-align: top; line-height: 1.5; }
+        th { color: #94a3b8; font-weight: 500; font-size: 0.78rem; }
+        td { color: #cbd5e1; }
+        .yes { color: #86efac; font-weight: 600; }
+        .no { color: #fca5a5; font-weight: 600; }
+
+        .faq { border-top: 1px solid #334155; padding-top: 14px; margin-top: 14px; }
+        .faq .q { color: #f1f5f9; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+        .faq .a { color: #94a3b8; font-size: 0.85rem; line-height: 1.65; margin-bottom: 12px; }
+
+        .footer { text-align: center; color: #475569; font-size: 0.78rem; margin-top: 28px; line-height: 1.8; }
+        .copy-btn {
+            background: transparent; border: 1px solid #475569; color: #94a3b8;
+            border-radius: 8px; padding: 3px 10px; font-size: 0.75rem; cursor: pointer;
+            margin-left: 8px; transition: all .15s;
+        }
+        .copy-btn:hover { color: #e2e8f0; border-color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="navbar">
+        <a href="index.html"><img src="https://i.postimg.cc/HxVC7TcN/IMG-8863.png" alt="Oscar"></a>
+        <a class="home-link" href="index.html"><i class="fas fa-house" style="margin-right:6px;"></i>回主頁</a>
+    </div>
+
+    <div class="hero">
+        <h1><i class="fas fa-tv" style="margin-right:10px;"></i>TV 家長控制台</h1>
+        <p>電視（創維 SWTV-25HK · Google TV）的螢幕時間管理：在手機上隨時鎖機、放開、設每日時長。下面有控制台的登入資料、進入方法，以及電視端的一次性安裝說明。</p>
+    </div>
+
+    <!-- 1. 控制台入口 -->
+    <div class="card">
+        <h2><span class="num">1</span>家長控制台（日常只用這一步）</h2>
+        <div class="cred-grid">
+            <div class="cred">
+                <div class="label">控制台網址（手機/電腦瀏覽器打開）</div>
+                <div class="value" id="urlValue">http://192.168.3.101:8070/</div>
+            </div>
+            <div class="cred">
+                <div class="label">密碼</div>
+                <div class="value" id="pwdValue">oscar2026</div>
+            </div>
+        </div>
+        <a class="big-btn" id="openBtn" href="http://192.168.3.101:8070/" target="_blank">
+            <i class="fas fa-unlock-keyhole"></i>進入家長控制台
+        </a>
+        <div class="net-status" id="netStatus"><span class="dot"></span><span id="netText">正在檢測你是否在家網絡…</span></div>
+        <div class="tip">
+            控制台的密碼是上面這個 <b>oscar2026</b>。電視上的 App（TVLock）本身<b>沒有密碼、也沒有任何按鈕</b>——
+            它只是一台「執行器」，鎖與放開全部由你在這裡操作。
+        </div>
+    </div>
+
+    <!-- 2. 日常使用 -->
+    <div class="card">
+        <h2><span class="num">2</span>日常怎么用</h2>
+        <ol class="steps">
+            <li>手機連上<b>家裡的 Wi-Fi</b>（控制台的地址 <span class="kbd">192.168.3.101</span> 是家裡的網卡位，在外面網絡打不開）。</li>
+            <li>打開上面的網址，輸入密碼 <span class="kbd">oscar2026</span>。</li>
+            <li>進去就能看到：電視<b>在線狀態</b>、<b>現在在看什麼 App</b>、<b>今天已用時長</b>，以及一鍵鎖機 / 解除 / 臨時放開幾分鐘。</li>
+            <li>在「鎖定清單」裡勾掉不想讓她看的 App（默認已鎖 9 個視頻 App）；在「規則」裡改每日總時長、連續觀看上限、允許時段，全部即時生效。</li>
+        </ol>
+        <div class="tip ok">
+            日常<b>不需要電視、不需要電腦、不需要 ADB</b>。電視端 App 是直接經 Wi-Fi 連著 NAS（192.168.3.101:8070）的，
+            電腦關機也不影響。
+        </div>
+    </div>
+
+    <!-- 3. 一次性配对 -->
+    <div class="card">
+        <h2><span class="num">3</span>一次性：電視無線調試配對（做完就再不用）</h2>
+        <p style="font-size:0.9rem;color:#94a3b8;line-height:1.7;margin-bottom:14px;">
+            下面這整套只在<b>裝 APK、開無障礙</b>那一次用。配對成功的關鍵：
+            <b>電視和電腦必須在同一個 Wi-Fi，而且電腦的 VPN 必須關掉</b>（Proton VPN 開着會擋住所有家網絡連接，之前失敗全是這個原因）。
+        </p>
+        <ol class="steps">
+            <li><b>電視上開開發者選項</b>：用遙控器按 <span class="path">設定 → 系統 → 關於 → Android TV OS 版本號碼</span>，對著它<b>連按確認鍵 7 次</b>，提示「您已成為開發者」即可。</li>
+            <li><b>開無線調試</b>：回 <span class="path">系統 → 開發者選項</span>，打開「<b>無線調試</b>」。</li>
+            <li><b>打開配對小窗</b>：點「<b>使用配對碼配對設備</b>」，屏幕會出現一個 <b>6 位數字</b> 和一個 <span class="kbd">192.168.3.108:xxxxx</span>。<b>這個小窗不要關</b>。</li>
+            <li><b>電腦執行配對</b>（把 xxxx 換成屏幕上的實際埠號，把配對碼換成那 6 位數字）：
+                <div class="kbd" style="display:block;margin-top:8px;font-size:0.8rem;line-height:1.9;">adb pair 192.168.3.108:xxxxx 配對碼<br>adb connect 192.168.3.108:35811</div>
+                電視會彈「允許調試嗎？」，選<b>允許</b>並勾「始終允許」。            </li>
+            <li><b>裝 App + 開無障礙</b>（以下命令一次貼完即可）：
+                <div class="kbd" style="display:block;margin-top:8px;font-size:0.8rem;line-height:1.9;">adb install -r tvlock.apk<br>adb shell settings put secure enabled_accessibility_services com.oscar.tvlock/com.oscar.tvlock.LockService<br>adb shell settings put secure accessibility_enabled 1</div>
+            </li>
+        </ol>
+        <div class="tip warn">
+            <b>常見失敗對照</b><br>
+            · <span class="kbd">protocol fault / 超時</span> → 配對小窗關掉了或碼過期：把小窗<b>關掉重開</b>，用新的 6 位碼和新的埠號再試。<br>
+            · <span class="kbd">connection refused</span> → 無線調試沒開，或電視重開機後埠號變了：回無線調試頁面看新的埠號。<br>
+            · <span class="kbd">10013 權限不足</span> → 電腦的 <b>VPN（Proton）開着</b>：先斷開 VPN 再試。
+        </div>
+    </div>
+
+    <!-- 4. 以后还要配对吗 -->
+    <div class="card">
+        <h2><span class="num">4</span>以後還需要重新配對嗎？</h2>
+        <table>
+            <tr><th style="width:55%;">情況</th><th>要重新配對嗎</th></tr>
+            <tr><td>隔了很久的日子、電視/電腦重開機</td><td class="yes">不用。電腦的配對鑰匙（.android\adbkey）和電視都永久記住。</td></tr>
+            <tr><td>關掉無線調試再打開</td><td class="yes">不用。埠號可能變，重連時掃一下或看屏幕上的新埠號即可。</td></tr>
+            <tr><td>電視恢復原廠設定 / 清除已配對設備</td><td class="no">要。重新做一次第 3 節的配對。</td></tr>
+            <tr><td>電腦刪了 C:\Users\user\.android 資料夾</td><td class="no">要。鑰匙文件沒了，等同沒配對過。</td></tr>
+        </table>
+        <div class="tip">
+            6 位配對碼只是「第一次交換鑰匙時的臨時口令」，用完即廢，每次打開小窗都會換新碼——這才是「碼一直變」的原因。
+            配對本身是一次性的。
+        </div>
+    </div>
+
+    <!-- 5. FAQ -->
+    <div class="card">
+        <h2><span class="num">5</span>其他說明</h2>
+        <div class="faq">
+            <div class="q">鎖定了，她能把電視或 NAS 關掉繞過嗎？</div>
+            <div class="a">可以（這是設計上的安全取捨：NAS 斷線時電視全部放開，不會卡死）。網頁上有「最後在線時間」可以發現這種情況；後台有可選的 fail-closed 開關（斷線時維持上次策略），需要時在「規則」裡開。</div>
+            <div class="q">每日時長計入哪些 App？</div>
+            <div class="a">只計「鎖定清單」裡的 App。每天 0 點自動歸零；遮罩（被鎖）期間不計時。</div>
+            <div class="q">連續觀看規則是什么？</div>
+            <div class="a">同一個 App 連續看滿 N 分鐘就鎖 M 分鐘，倒數完自動放開並退回桌面；離開超過 2 分鐘才重新計時，切換到另一部視頻 App 不會清零。</div>
+            <div class="q">NAS 重啟了控制台還在嗎？</div>
+            <div class="a">在。服務已設開機自啟（計劃任務 WBTVLockServer），數據存在 D:\tvlock\data.json，重開機自動恢復。</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        oscar114515.github.io · TV 家長控制台入口<br>
+        控制台部署在家裡 NAS（D:\tvlock\），僅家網絡可訪問
+    </div>
+</div>
+
+<script>
+(function () {
+    var URL = "http://192.168.3.101:8070/";
+    var statusEl = document.getElementById("netStatus");
+    var textEl = document.getElementById("netText");
+
+    function setNet(ok, msg) {
+        statusEl.className = "net-status " + (ok ? "ok" : "bad");
+        textEl.textContent = msg;
+    }
+    // 探测家里 NAS 是否可达（仅同源 http，跨域用 no-cors 看是否超时/失败）
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 3500);
+    fetch(URL + "api/tv/sync", { mode: "no-cors", method: "POST", body: "", signal: ctrl.signal })
+        .then(function () {
+            clearTimeout(timer);
+            setNet(true, "檢測到你在家里網絡，控制台可以正常打開。");
+        })
+        .catch(function () {
+            clearTimeout(timer);
+            setNet(false, "目前打不開 192.168.3.101：你不在家網絡，或 NAS 沒開。連上家裡 Wi-Fi 再試。");
+        });
+
+    function copyText(t, btn) {
+        function done() {
+            if (!btn) return;
+            var old = btn.textContent;
+            btn.textContent = "已複製";
+            setTimeout(function () { btn.textContent = old; }, 1200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(done).catch(function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = t; document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    }
+    var mk = function (id, v) {
+        var span = document.createElement("span");
+        var b = document.createElement("button");
+        b.className = "copy-btn"; b.textContent = "複製";
+        b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); copyText(v, b); };
+        span.appendChild(document.createTextNode(" "));
+        span.appendChild(b);
+        document.getElementById(id).appendChild(span);
+    };
+    mk("urlValue", URL);
+    mk("pwdValue", "oscar2026");
+})();
+</script>
+</body>
+</html>
